@@ -80,6 +80,7 @@ function checkIntersection() {
     raycaster.setFromCamera(mouse, camera);
     const intersects = raycaster.intersectObject(scene, true);
 
+    //player object cant be selected
     const hit = intersects.find((i) => {
         let obj = i.object;
         while (obj) {

@@ -9,10 +9,10 @@ async function loadModel(url) {
 }
 
 export async function createPlayer() {
-    const model = await loadModel('./untitled.glb');
+    const model = await loadModel('./walkingSword.glb');
     model.scene.scale.setScalar(5);          
     model.scene.position.set(0, 0, 0);
-    model.scene.rotation.x = Math.PI / 2; 
+    model.scene.rotation.x = Math.PI / 2;
     console.log(model.animations);      
     console.log(model.animations[0].duration)
 
@@ -83,7 +83,7 @@ export function stepCompleted() {
 	position.tickStart = true 
         position.currentTile += directionLookup[direction].x 
         position.currentRow += directionLookup[direction].y
-	position.stepIndex = (position.stepIndex + 1) % 4 
+	    position.stepIndex = (position.stepIndex + 1) % 4 
     }
     
     
