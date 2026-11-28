@@ -77,12 +77,20 @@ function addSelectedObject( object ) {
 }
 
 function checkIntersection() {
-    raycaster.setFromCamera( mouse, camera );
-    const intersects = raycaster.intersectObject( scene, true );
+    raycaster.setFromCamera(mouse, camera);
+    const intersects = raycaster.intersectObject(scene, true);
 
-    if ( intersects.length > 0 ) {
-        const selectedObject = intersects[ 0 ].object;
-        addSelectedObject( selectedObject );
+    const hit = intersects.find((i) => {
+        let obj = i.object;
+        while (obj) {
+            if (obj === player.scene) return false;
+            obj = obj.parent;
+        }
+        return true;
+    });
+
+    if (hit) {
+        addSelectedObject(hit.object);
         outlinePass.selectedObjects = selectedObjects;
     } else {
         outlinePass.selectedObjects = [];
@@ -143,7 +151,7 @@ function Walking(progress) {
         action.play();
         action.paused = true; // we drive time manually
         const fraction = (position.stepIndex + progress) / 4;
-        console.log(position.stepIndex, progress, player.scene.position.x) 
+        console.log(position.stepIndex, progress, Math.hypot(player.scene.position.x - position.destinationTile, player.scene.position.y - position.destinationRow)) 
         action.time = fraction * clip.duration;
     });
     mixer.update(0); // apply pose without advancing time

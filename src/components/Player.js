@@ -58,7 +58,7 @@ export function setPosition(player, progress) {
     let endX = position.currentTile * 42
     let endY = position.currentRow * 42
     //console.log(position.destinationRow, position.destinationTile)
-    position.isStopped = Math.hypot(player.scene.position.x - position.destinationTile, player.scene.position.y - position.destinationRow) < 0.5
+    position.isStopped = Math.hypot(player.scene.position.x - position.destinationTile, player.scene.position.y - position.destinationRow) < 2
 
     player.scene.position.x = THREE.MathUtils.lerp(startX, endX, progress)
     player.scene.position.y = THREE.MathUtils.lerp(startY, endY, progress)
