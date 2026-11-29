@@ -27,8 +27,10 @@ export const position = {
     isStopped: true,
     destinationRow: 0,
     destinationTile: 0,
-    stepIndex: 0,
-    tickStart: false
+    stepIndex: -1, //stepCompleted increments to 0 immediately after moving
+    tickStart: false,
+    oldRotation: 0,
+    newRotation: 0
 }
 
 export const movesQueue = []
@@ -41,14 +43,14 @@ export function resetQueue() {
 }
 
 const directionLookup = {
-    forward:{x:0,y:1},
-    backward:{x:0,y:-1},
-    left:{x:-1,y:0},
-    right:{x:1,y:0},
-    forwardright:{x:1,y:1},
-    forwardleft:{x:-1,y:1},
-    backwardright:{x:1,y:-1},
-    backwardleft:{x:-1,y:-1}
+    forward:{x:0,y:1,rotation:Math.PI/2},
+    backward:{x:0,y:-1,rotation:-Math.PI/2},
+    left:{x:-1,y:0,rotation:Math.PI},
+    right:{x:1,y:0,rotation:0},
+    forwardright:{x:1,y:1,rotation:Math.PI/4},
+    forwardleft:{x:-1,y:1,rotation:3 * Math.PI/4},
+    backwardright:{x:1,y:-1,rotation:-Math.PI/4},
+    backwardleft:{x:-1,y:-1,rotation:-3 * Math.PI/4}
 }
 
 export function setPosition(player, progress) {
@@ -62,6 +64,7 @@ export function setPosition(player, progress) {
 
     player.scene.position.x = THREE.MathUtils.lerp(startX, endX, progress)
     player.scene.position.y = THREE.MathUtils.lerp(startY, endY, progress)
+    player.scene.rotation.y = THREE.MathUtils.lerp(position.oldRotation, position.newRotation, progress)
 
     //if (Math.round(player.scene.position.x) === endX && Math.round(player.scene.position.y) === endY) {
     //if (Math.round(player.scene.position.x) === position.destinationTile && Math.round(player.scene.position.y) === position.destinationRow) return
@@ -78,12 +81,14 @@ export function stepCompleted() {
     const direction = movesQueue.shift()
     position.oldRow = position.currentRow
     position.oldTile = position.currentTile
+    position.oldRotation = position.newRotation
     if (direction) {
         console.log("here")
 	position.tickStart = true 
         position.currentTile += directionLookup[direction].x 
         position.currentRow += directionLookup[direction].y
-	    position.stepIndex = (position.stepIndex + 1) % 4 
+	position.newRotation = directionLookup[direction].rotation
+	    position.stepIndex = (position.stepIndex + 1) % 2 
     }
     
     

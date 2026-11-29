@@ -151,8 +151,9 @@ function Walking(progress) {
         const action = mixer.clipAction(clip);
         action.play();
         action.paused = true; // we drive time manually
-        const fraction = (position.stepIndex + progress) / 4;
-        console.log(position.stepIndex, progress, Math.hypot(player.scene.position.x - position.destinationTile, player.scene.position.y - position.destinationRow)) 
+        const fraction = (position.stepIndex + progress) / 2;
+        //console.log(position.stepIndex, progress, Math.hypot(player.scene.position.x - position.destinationTile, player.scene.position.y - position.destinationRow))
+	console.log(position.stepIndex, progress, fraction) 
         action.time = fraction * clip.duration;
     });
     mixer.update(0); // apply pose without advancing time
@@ -161,7 +162,7 @@ function Walking(progress) {
 function StopWalking() {
     console.log("Stop")
     position.tickStart = false
-    position.stepIndex = 0
+    position.stepIndex = -1
     player.animations.forEach((clip) => {
         const action = mixer.clipAction(clip);
         action.reset();        // Resets time to 0 and unpauses
