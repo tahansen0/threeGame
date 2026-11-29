@@ -64,7 +64,8 @@ export function setPosition(player, progress) {
 
     player.scene.position.x = THREE.MathUtils.lerp(startX, endX, progress)
     player.scene.position.y = THREE.MathUtils.lerp(startY, endY, progress)
-    player.scene.rotation.y = THREE.MathUtils.lerp(position.oldRotation, position.newRotation, progress)
+    //player might not be centered
+    player.scene.rotation.y = THREE.MathUtils.lerp(position.oldRotation, position.newRotation, Math.min(progress * 3,1))
 
     //if (Math.round(player.scene.position.x) === endX && Math.round(player.scene.position.y) === endY) {
     //if (Math.round(player.scene.position.x) === position.destinationTile && Math.round(player.scene.position.y) === position.destinationRow) return
