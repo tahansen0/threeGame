@@ -15,12 +15,8 @@ import { createGUI } from "./components/gui.js";
 import { buildQueue } from "./animatePlayer.js";
 import { resetRendererAndSceneState } from "three/src/renderers/common/RendererUtils.js";
 
-
-
-
 const camera = createCamera()
 const player = await createPlayer()
-console.log(player)
 
 initializeMap()
 const scene = createScene( camera, player.scene, map)
@@ -35,12 +31,7 @@ controller.mouseButtons = {
 let selectedObjects = [];
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
-
-
 const clock = new THREE.Clock();
-
-
-
 
 /**
  * Init Postprocessing
@@ -153,14 +144,14 @@ function Walking(progress) {
         action.paused = true; // we drive time manually
         const fraction = (position.stepIndex + progress) / 2;
         //console.log(position.stepIndex, progress, Math.hypot(player.scene.position.x - position.destinationTile, player.scene.position.y - position.destinationRow))
-	console.log(position.stepIndex, progress, fraction) 
+	//console.log(position.stepIndex, progress, fraction) 
         action.time = fraction * clip.duration;
     });
     mixer.update(0); // apply pose without advancing time
 }
 
 function StopWalking() {
-    console.log("Stop")
+    //console.log("Stop")
     position.tickStart = false
     position.stepIndex = -1
     player.animations.forEach((clip) => {
@@ -174,7 +165,7 @@ function StopWalking() {
 
 
 const tick = () => {
-    
+    console.log(player.scene.rotation.y)
     const elapsed = moveClock.getElapsedTime();
     const progress = Math.min((elapsed - lastTickTime) / TICK_INTERVAL, 1);
     delta = moveClock.getDelta();
@@ -188,15 +179,15 @@ const tick = () => {
     controller.target = player.scene.position
     controller.update()
    
-    
     setPosition(player, progress);
+
      
     while (elapsed - lastTickTime >= TICK_INTERVAL) {
         stepCompleted();
         lastTickTime += TICK_INTERVAL;
         tickCount++;
     }
-
+    
     effectComposer.render();
     requestAnimationFrame(tick);
 };
