@@ -135,37 +135,33 @@ let lastTickTime = 0;
 let delta = 0
 
 let mixer = new THREE.AnimationMixer(player.scene);
+const walkClip = THREE.AnimationClip.findByName(player.animations, 'Walk');
+const attackClip = THREE.AnimationClip.findByName(player.animations, 'Attack');
+let walkAction = mixer.clipAction(walkClip);
+let attackAction = mixer.clipAction(attackClip);
 
 function Walking(progress) {
-    //console.log("Walk")
-    player.animations.forEach((clip) => {
-        const action = mixer.clipAction(clip);
-        action.play();
-        action.paused = true; // we drive time manually
-        const fraction = (position.stepIndex + progress) / 2;
-        //console.log(position.stepIndex, progress, Math.hypot(player.scene.position.x - position.destinationTile, player.scene.position.y - position.destinationRow))
-	//console.log(position.stepIndex, progress, fraction) 
-        action.time = fraction * clip.duration;
-    });
+    console.log("Walk")
+    walkAction.play();
+    walkAction.paused = true; // we drive time manually
+    const fraction = (position.stepIndex + progress) / 2;
+    walkAction.time = fraction * walkClip.duration;
+   
     mixer.update(0); // apply pose without advancing time
 }
 
 function StopWalking() {
-    //console.log("Stop")
+    console.log("Stop")
     position.tickStart = false
     position.stepIndex = -1
-    player.animations.forEach((clip) => {
-        const action = mixer.clipAction(clip);
-        action.reset();        // Resets time to 0 and unpauses
-        action.paused = true;  // Immediately pauses on frame 0
-    });
-    
+
+    walkAction.reset();        // Resets time to 0 and unpauses
+    walkAction.paused = true;  // Immediately pauses on frame 0
     mixer.update(0);           // Forces the 3D model to visually snap to frame 0
 }
 
 
 const tick = () => {
-    console.log(player.scene.rotation.y)
     const elapsed = moveClock.getElapsedTime();
     const progress = Math.min((elapsed - lastTickTime) / TICK_INTERVAL, 1);
     delta = moveClock.getDelta();

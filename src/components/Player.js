@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 async function loadModel(url) {
     const loader = new GLTFLoader();
     const gltf = await loader.loadAsync(url)
+    //gltf.animations.forEach(c => console.log(c.name, c.duration, c.tracks.map(t => t.name)));
     return gltf
 }
 
@@ -14,7 +15,7 @@ export async function createPlayer() {
     model.scene.rotation.x = Math.PI / 2;
     console.log(model.animations);      
     console.log(model.animations[0].duration)
-
+    
     return model
 }
 
@@ -97,3 +98,4 @@ export function stepCompleted() {
     } 
     
 }
+
